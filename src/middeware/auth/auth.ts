@@ -1,16 +1,34 @@
-import {Request, Response, NextFunction} from "express"
+import { Request, Response, NextFunction } from "express";
 import JwtUtil from "../../security/JwtUtil.ts";
-const BEARER = "Bearer ";
-export function authenticate(req: Request & {username: string, role: string} , res: Response, next: NextFunction): void {
-    const authHeader = req.header("Authorization");
-    if (authHeader && authHeader.startsWith(BEARER)) {
-        const token = authHeader.substring(BEARER.length);
-        const payload = JwtUtil.verifyToken(token);
-        req.username = payload.sub;
-        req.role = payload.role;
-        
 
+interface AuthRequest extends Request {
+  username?: string;
+  role?: string;
+}
+
+export function auth(requiredRoles: string[]) {
+  return (req: AuthRequest, res: Response, next: NextFunction): void => {
+    const authHeader = req.header("Authorization");
+    
+    if (!authHeader || !authHeader.startsWith("Bearer")) {
+      res.status(401).send("Authentication required");
+      return;
+    }
+    const token = authHeader.substring(7);
+    
+    try {
+      const payload = JwtUtil.verifyToken(token);
+      req.username = payload.sub;
+      req.role = payload.role;
+    } catch {
+      res.status(401).send("Invalid token");
+      return;
+    }
+    
+    if (!requiredRoles.includes(req.role!)) {
+      res.status(403).send("Insufficient permissions");
+      return;
     }
     next();
+  };
 }
-//TODO middleware of making decision about following processing

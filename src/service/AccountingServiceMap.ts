@@ -9,17 +9,16 @@ import { compareSync } from "bcrypt-ts";
       this._accounts.set("user@tel-ran.com", {
         username: "user@tel-ran.com",
         role: "USER",
-        password: "$2a$10$6las4Eq5ZomDpGRxrALDbeOxEoVg2lHoGQ9vsa5VFhjomrDFfpxt."
+        password: "$2b$10$S5QDUqba1150KR8S55TuDurwbSWSR/z4RVW0xSR06xVbHJsoFuzV."
       });
       this._accounts.set("admin@tel-ran.com", {
         username: "admin@tel-ran.com",
         role: "ADMIN",
-        password: "$2a$10$OBu/N8Q0WVw64T7pLkUPiOY7gBsz..VfCQswHsp.Iu3yGfSkWOaZy"
+        password: "$2b$10$h2MEyAukUMqd6XlC45INQetngEsVbaB/L9y0kmpY9QA3CHUcKmqiu"
       });
     }
     login(loginData: LoginData): string {
         const account: Account = this._accounts.get(loginData.email);
-
         if (!account || !compareSync(loginData.password, account.password)) {
             throw new Error("Wrong credentials")
         }
