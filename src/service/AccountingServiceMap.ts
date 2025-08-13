@@ -6,12 +6,16 @@ import { compareSync } from "bcrypt-ts";
  class AccountingServiceMap implements AccountingService {
     private _accounts: Map<string,Account> = new Map();
     constructor() {
-        this._accounts.set("user@tel-ran.com", {username: "user@tel-ran.com", role: "USER",
-            password: "$2a$10$6las4Eq5ZomDpGRxrALDbeOxEoVg2lHoGQ9vsa5VFhjomrDFfpxt." });
-        this._accounts.set("admin@tel-ran.com", {username:"admin@tel-ran.com",role: "USER",
-            password: "$2a$10$OBu/N8Q0WVw64T7pLkUPiOY7gBsz..VfCQswHsp.Iu3yGfSkWOaZy"
-         })   
-       
+      this._accounts.set("user@tel-ran.com", {
+        username: "user@tel-ran.com",
+        role: "USER",
+        password: "$2a$10$6las4Eq5ZomDpGRxrALDbeOxEoVg2lHoGQ9vsa5VFhjomrDFfpxt."
+      });
+      this._accounts.set("admin@tel-ran.com", {
+        username: "admin@tel-ran.com",
+        role: "ADMIN",
+        password: "$2a$10$OBu/N8Q0WVw64T7pLkUPiOY7gBsz..VfCQswHsp.Iu3yGfSkWOaZy"
+      });
     }
     login(loginData: LoginData): string {
         const account: Account = this._accounts.get(loginData.email);
