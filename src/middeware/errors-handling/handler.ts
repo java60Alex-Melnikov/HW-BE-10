@@ -1,5 +1,6 @@
 import { ZodError } from "zod";
 import { Request, Response, NextFunction } from "express";
+import { AuthenticationError, AuthorizationError } from "../auth/auth.ts";
 import {
   EmployeeAlreadyExistsError,
   EmployeeNotFoundError,
@@ -16,9 +17,12 @@ export const errorsHandler = (
     status = 409;
   } else if (error instanceof EmployeeNotFoundError) {
     status = 404;
+  } else if (error instanceof AuthenticationError) {
+    status = 401;
+  } else if (error instanceof AuthorizationError) {
+    status = 403;
   }
-  const message =
-    error instanceof ZodError ? getZodMessage(error) : error.message;
+  const message = error instanceof ZodError ? getZodMessage(error) : error.message;
   res.statusCode = status;
   res.send(message);
 };

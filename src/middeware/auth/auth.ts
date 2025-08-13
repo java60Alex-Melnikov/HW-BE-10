@@ -6,6 +6,20 @@ interface AuthRequest extends Request {
   role?: string;
 }
 
+export class AuthenticationError extends Error {
+    constructor(message: string) {
+      super(message);
+      this.name = "AuthenticationError";
+    }
+  }
+  
+  export class AuthorizationError extends Error {
+    constructor(message: string) {
+      super(message);
+      this.name = "AuthorizationError";
+    }
+  }
+
 export function auth(requiredRoles: string[]) {
   return (req: AuthRequest, res: Response, next: NextFunction): void => {
     const authHeader = req.header("Authorization");
